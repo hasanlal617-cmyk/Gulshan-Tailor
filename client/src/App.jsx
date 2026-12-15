@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
@@ -9,7 +10,7 @@ import AdminDashboard from './pages/AdminDashboard';
 export function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename="/Gulshan-Tailor">
         <Toaster
           position="top-right"
           toastOptions={{
@@ -25,6 +26,7 @@ export function App() {
             },
           }}
         />
+
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/admin/login" element={<AdminLogin />} />

@@ -1,5 +1,14 @@
+
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Clock, MapPin, Phone, RefreshCw, Scissors, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  Clock,
+  MapPin,
+  Phone,
+  RefreshCw,
+  Scissors,
+  Sparkles,
+} from 'lucide-react';
 import gsap from 'gsap';
 
 const HERO_SPECIALTIES = [
@@ -10,6 +19,9 @@ const HERO_SPECIALTIES = [
   'Suiting & Shirting Material',
 ];
 
+// GitHub Pages compatible image paths
+const IMAGE_BASE = `${import.meta.env.BASE_URL}images/`;
+
 export const Hero = () => {
   const heroRef = useRef(null);
   const [cardSide, setCardSide] = useState('front');
@@ -17,6 +29,7 @@ export const Hero = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
       tl.from('.hero-stagger', {
         y: 26,
         opacity: 0,
@@ -50,6 +63,7 @@ export const Hero = () => {
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#087A45]/7 blur-3xl"
       />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-24 left-8 h-72 w-72 rounded-full bg-[#E87932]/10 blur-3xl"
@@ -61,11 +75,14 @@ export const Hero = () => {
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+
         {/* Left Content */}
         <div className="lg:col-span-6">
           <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#087A45]/20 bg-white px-4 py-1.5 text-xs font-semibold text-[#174B35] shadow-sm">
             <span className="h-2 w-2 rounded-full bg-[#E87932]" />
-            <span>Jogeshwari West, Mumbai &bull; Bespoke &amp; Ethnic Tailoring</span>
+            <span>
+              Jogeshwari West, Mumbai &bull; Bespoke &amp; Ethnic Tailoring
+            </span>
           </div>
 
           <h1 className="hero-stagger mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#252525] sm:text-5xl lg:text-[3.35rem]">
@@ -74,7 +91,7 @@ export const Hero = () => {
             <span className="block text-[#174B35]">Tailored for You.</span>
           </h1>
 
-          {/* Small decorative green/orange accent bar */}
+          {/* Decorative accent bar */}
           <div className="hero-stagger mt-5 flex items-center gap-2">
             <span className="h-1.5 w-14 rounded-full bg-[#087A45]" />
             <span className="h-1.5 w-6 rounded-full bg-[#E87932]" />
@@ -83,8 +100,11 @@ export const Hero = () => {
 
           <p className="hero-stagger mt-5 max-w-xl text-base leading-relaxed text-[#252525]/85 sm:text-lg">
             Quality tailoring and clothing alterations in Jogeshwari West, Mumbai.
-            Specialists in <strong className="text-[#174B35]">Kurta &amp; Paijama, Pathani, Aligadh &amp; Chudidar Suits, Kurta Embroidery</strong>,{' '}
-            Suiting &amp; Shirting Material, plus traditional accessories.
+            Specialists in{' '}
+            <strong className="text-[#174B35]">
+              Kurta &amp; Paijama, Pathani, Aligadh &amp; Chudidar Suits, Kurta Embroidery
+            </strong>
+            , Suiting &amp; Shirting Material, plus traditional accessories.
           </p>
 
           {/* Specialty Tags */}
@@ -108,6 +128,7 @@ export const Hero = () => {
               <Scissors className="h-4 w-4" />
               Book a Stitching Consultation
             </a>
+
             <a
               href="#gallery"
               className="btn-brand-secondary inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold sm:text-base"
@@ -119,6 +140,7 @@ export const Hero = () => {
 
           {/* Authentic Shop Quick Info Strip */}
           <div className="hero-stagger mt-9 grid grid-cols-1 gap-3 rounded-2xl border border-[#087A45]/15 bg-white p-4 shadow-sm sm:grid-cols-3">
+
             <div className="flex items-start gap-2.5">
               <div className="rounded-lg bg-[#F8F7F2] p-2 text-[#E87932]">
                 <Clock className="h-4 w-4" />
@@ -127,8 +149,12 @@ export const Hero = () => {
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#174B35]">
                   Shop Timings
                 </p>
-                <p className="text-xs font-medium text-[#252525]">11:00 a.m. – 8:00 p.m.</p>
-                <p className="text-[11px] font-semibold text-[#E87932]">Thursday Closed</p>
+                <p className="text-xs font-medium text-[#252525]">
+                  11:00 a.m. – 8:00 p.m.
+                </p>
+                <p className="text-[11px] font-semibold text-[#E87932]">
+                  Thursday Closed
+                </p>
               </div>
             </div>
 
@@ -140,10 +166,16 @@ export const Hero = () => {
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#174B35]">
                   Call Masters
                 </p>
-                <a href="tel:9820108474" className="block text-xs font-semibold text-[#252525] hover:text-[#E87932]">
+                <a
+                  href="tel:9820108474"
+                  className="block text-xs font-semibold text-[#252525] hover:text-[#E87932]"
+                >
                   9820108474
                 </a>
-                <a href="tel:9820104696" className="block text-xs font-semibold text-[#252525] hover:text-[#E87932]">
+                <a
+                  href="tel:9820104696"
+                  className="block text-xs font-semibold text-[#252525] hover:text-[#E87932]"
+                >
                   9820104696
                 </a>
               </div>
@@ -162,16 +194,19 @@ export const Hero = () => {
                 </p>
               </div>
             </div>
+
           </div>
         </div>
 
-        {/* Right Side Tailoring Photo (Actual Gulshan Tailor Shopfront + Front/Back Visiting Card) */}
+        {/* Right Side Tailoring Photo */}
         <div className="hero-visual relative lg:col-span-6">
           <div className="relative mx-auto max-w-lg lg:ml-auto lg:mr-0">
+
             <div
               aria-hidden="true"
               className="absolute -bottom-4 -right-4 h-full w-full rounded-3xl border-2 border-[#E87932]/50 bg-[#087A45]/10"
             />
+
             <div
               aria-hidden="true"
               className="absolute -left-3 -top-3 h-20 w-20 rounded-2xl border-l-4 border-t-4 border-[#087A45]"
@@ -179,10 +214,11 @@ export const Hero = () => {
 
             <div className="relative overflow-hidden rounded-3xl border-4 border-white bg-white shadow-[0_24px_54px_-16px_rgba(23,75,53,0.28)]">
               <img
-                src="/images/shopfront.jpg"
+                src={`${IMAGE_BASE}shopfront.jpg`}
                 alt="Gulshan Tailor Shopfront in Jogeshwari West, Mumbai"
                 className="aspect-[4/4.6] w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
               />
+
               <div className="flex items-center justify-between bg-[#174B35] px-5 py-3 text-white">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-[#F4A16B]" />
@@ -190,20 +226,22 @@ export const Hero = () => {
                     Gulshan Tailor Showroom &bull; Jogeshwari (W)
                   </span>
                 </div>
+
                 <span className="rounded-full bg-[#E87932] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                   Open 6 Days
                 </span>
               </div>
             </div>
 
-            {/* Floating Official Visiting Card Preview (Front / Back Flip) */}
+            {/* Floating Official Visiting Card Preview */}
             <div className="mt-4 sm:absolute sm:-bottom-10 sm:-left-10 sm:mt-0 sm:w-80">
               <div className="overflow-hidden rounded-2xl border-2 border-[#E87932]/50 bg-white p-1.5 shadow-xl transition-transform duration-300 hover:-translate-y-1">
+
                 <img
                   src={
                     cardSide === 'front'
-                      ? '/images/visiting-card.jpg'
-                      : '/images/visiting-card-back.jpg'
+                      ? `${IMAGE_BASE}visiting-card.jpg`
+                      : `${IMAGE_BASE}visiting-card-back.jpg`
                   }
                   alt={
                     cardSide === 'front'
@@ -212,14 +250,18 @@ export const Hero = () => {
                   }
                   className="aspect-[16/9] w-full rounded-xl object-cover"
                 />
+
                 <div className="mt-1.5 flex items-center justify-between px-1.5 pb-0.5">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#174B35]">
                     {cardSide === 'front' ? 'Card Front' : 'Specialties List'}
                   </span>
+
                   <button
                     type="button"
                     onClick={() =>
-                      setCardSide((prev) => (prev === 'front' ? 'back' : 'front'))
+                      setCardSide((prev) =>
+                        prev === 'front' ? 'back' : 'front'
+                      )
                     }
                     className="inline-flex items-center gap-1 rounded-full bg-[#087A45] px-2.5 py-0.5 text-[10px] font-bold text-white transition-colors hover:bg-[#E87932]"
                   >
@@ -229,8 +271,10 @@ export const Hero = () => {
                 </div>
               </div>
             </div>
+
           </div>
         </div>
+
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef } from 'react';
 import { Award, CheckCircle2, Ruler, Scissors } from 'lucide-react';
 import gsap from 'gsap';
@@ -11,6 +12,9 @@ const HIGHLIGHTS = [
   'Quality Suiting & Shirting Material plus formal shirt, trouser & suit stitching',
   'In-store traditional essentials: Lungies, Rumal, Topi, Show Button & Attar',
 ];
+
+// GitHub Pages compatible image paths
+const IMAGE_BASE = `${import.meta.env.BASE_URL}images/`;
 
 export const About = () => {
   const sectionRef = useRef(null);
@@ -38,24 +42,28 @@ export const About = () => {
   return (
     <section id="about" ref={sectionRef} className="bg-white py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+
         {/* Left Image Collage */}
         <div className="about-reveal relative lg:col-span-6">
           <div className="grid grid-cols-12 gap-4">
+
             <div className="col-span-7 overflow-hidden rounded-3xl border border-[#F1F1ED] bg-[#F8F7F2] shadow-lg">
               <img
-                src="/images/shop-interior.jpg"
+                src={`${IMAGE_BASE}shopfront.jpg`}
                 alt="Inside Gulshan Tailor cutting counter and custom kurtas"
                 className="h-80 w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-96"
               />
             </div>
+
             <div className="col-span-5 flex flex-col gap-4">
               <div className="overflow-hidden rounded-2xl border border-[#F1F1ED] bg-[#F8F7F2] shadow-md">
                 <img
-                  src="/images/shop-kurtas.jpg"
+                  src={`${IMAGE_BASE}shop-kurtas.jpg`}
                   alt="Custom stitched kurtas on display"
                   className="h-44 w-full object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
+
               <div className="flex flex-1 flex-col justify-center rounded-2xl bg-[#174B35] p-4 text-white shadow-md">
                 <Ruler className="h-6 w-6 text-[#F4A16B]" />
                 <p className="mt-2 text-xl font-extrabold text-white">7+ Ethnic</p>
@@ -69,17 +77,19 @@ export const About = () => {
           {/* Back Visiting Card Reference Strip */}
           <div className="mt-4 overflow-hidden rounded-2xl border border-[#087A45]/20 bg-[#F8F7F2] p-3 shadow-sm">
             <div className="grid items-center gap-3 sm:grid-cols-12">
+
               <div className="sm:col-span-5">
                 <img
-                  src="/images/visiting-card-back.jpg"
+                  src={`${IMAGE_BASE}visiting-card-back.jpg`}
                   alt="Gulshan Tailor Specialties List on Official Card"
                   className="w-full rounded-xl border border-[#F1F1ED] object-cover shadow-sm"
                 />
               </div>
+
               <div className="sm:col-span-7">
                 <div className="flex items-center gap-2">
                   <img
-                    src="/images/gt-monogram.png"
+                    src={`${IMAGE_BASE}gt-monogram.png`}
                     alt="GT Monogram"
                     className="h-8 w-auto rounded bg-white p-0.5 shadow-sm"
                   />
@@ -87,6 +97,7 @@ export const About = () => {
                     Official Shop Offerings
                   </p>
                 </div>
+
                 <p className="mt-1.5 text-xs leading-relaxed text-[#252525]/80">
                   From bespoke traditional suits &amp; kurta embroidery to suiting,
                   shirting material, and authentic accessories—everything stitched and
@@ -108,7 +119,6 @@ export const About = () => {
             Your Local Tailoring &amp; Alteration Specialist
           </h2>
 
-          {/* Orange decorative underline accent */}
           <div className="mt-3 flex items-center gap-2">
             <span className="h-1 w-20 rounded-full bg-[#E87932]" />
             <span className="h-1 w-6 rounded-full bg-[#087A45]" />
@@ -142,7 +152,9 @@ export const About = () => {
             {HIGHLIGHTS.map((item) => (
               <li key={item} className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#087A45]" />
-                <span className="text-sm font-medium text-[#252525] sm:text-base">{item}</span>
+                <span className="text-sm font-medium text-[#252525] sm:text-base">
+                  {item}
+                </span>
               </li>
             ))}
           </ul>
@@ -152,13 +164,17 @@ export const About = () => {
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#087A45]/10 text-[#087A45]">
                 <Award className="h-5 w-5" />
               </div>
+
               <div>
-                <p className="text-sm font-bold text-[#174B35]">Juned U. Lal &amp; Zaid U. Lal</p>
+                <p className="text-sm font-bold text-[#174B35]">
+                  Juned U. Lal &amp; Zaid U. Lal
+                </p>
                 <p className="text-xs font-semibold text-[#E87932]">
                   Master Tailors &amp; Proprietors
                 </p>
               </div>
             </div>
+
             <a
               href="#services"
               className="btn-brand-primary ml-auto rounded-xl px-5 py-2.5 text-sm font-semibold"

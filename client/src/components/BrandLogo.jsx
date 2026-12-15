@@ -1,6 +1,13 @@
+
 import React from 'react';
 
-export const BrandLogo = ({ variant = 'light', showMultilingual = false, compact = false }) => {
+const IMAGE_BASE = `${import.meta.env.BASE_URL}images/`;
+
+export const BrandLogo = ({
+  variant = 'light',
+  showMultilingual = false,
+  compact = false,
+}) => {
   const isDark = variant === 'dark';
 
   return (
@@ -14,7 +21,7 @@ export const BrandLogo = ({ variant = 'light', showMultilingual = false, compact
         }`}
       >
         <img
-          src="/images/gt-monogram.png"
+          src={`${IMAGE_BASE}gt-monogram.png`}
           alt="GT Monogram"
           className={`${compact ? 'h-8 w-auto' : 'h-10 w-auto'} object-contain`}
         />
@@ -30,6 +37,7 @@ export const BrandLogo = ({ variant = 'light', showMultilingual = false, compact
           >
             GULSHAN
           </span>
+
           <span
             className={`font-bold tracking-wide ${
               compact ? 'text-sm' : 'text-base sm:text-lg'
@@ -44,7 +52,11 @@ export const BrandLogo = ({ variant = 'light', showMultilingual = false, compact
             <span className={`font-hindi ${isDark ? 'text-[#F4A16B]' : 'text-[#E87932]'}`}>
               गुलशन टेलर
             </span>
-            <span className={isDark ? 'text-white/30' : 'text-[#252525]/25'}>•</span>
+
+            <span className={isDark ? 'text-white/30' : 'text-[#252525]/25'}>
+              •
+            </span>
+
             <span className={`font-urdu ${isDark ? 'text-[#F4A16B]' : 'text-[#E87932]'}`}>
               گلشن ٹیلر
             </span>
