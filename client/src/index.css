@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --primary-green: #087A45;
+  --dark-green: #174B35;
+  --brand-orange: #E87932;
+  --light-orange: #F4A16B;
+  --white: #FFFFFF;
+  --cream: #F8F7F2;
+  --dark-text: #252525;
+  --light-grey: #F1F1ED;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--dark-text);
+    background-color: var(--white);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--white);
+    color: var(--dark-text);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--brand-orange);
+    color: var(--white);
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-hindi {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+.font-urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+}
+
+/* Brand utility classes using CSS variables */
+.bg-primary-green {
+  background-color: var(--primary-green);
+}
+.bg-dark-green {
+  background-color: var(--dark-green);
+}
+.bg-brand-orange {
+  background-color: var(--brand-orange);
+}
+.bg-light-orange {
+  background-color: var(--light-orange);
+}
+.bg-cream {
+  background-color: var(--cream);
+}
+.bg-light-grey {
+  background-color: var(--light-grey);
+}
+
+.text-primary-green {
+  color: var(--primary-green);
+}
+.text-dark-green {
+  color: var(--dark-green);
+}
+.text-brand-orange {
+  color: var(--brand-orange);
+}
+.text-light-orange {
+  color: var(--light-orange);
+}
+.text-dark-text {
+  color: var(--dark-text);
+}
+
+.border-primary-green {
+  border-color: var(--primary-green);
+}
+.border-brand-orange {
+  border-color: var(--brand-orange);
+}
+
+/* Primary Green Button with Orange Hover */
+.btn-brand-primary {
+  background-color: var(--primary-green);
+  color: var(--white);
+  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.btn-brand-primary:hover {
+  background-color: var(--brand-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(232, 121, 50, 0.42);
+}
+
+.btn-brand-primary:active {
+  transform: translateY(0);
+}
+
+.btn-brand-secondary {
+  background-color: var(--white);
+  color: var(--dark-green);
+  border: 1.5px solid var(--primary-green);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-brand-secondary:hover {
+  background-color: var(--primary-green);
+  color: var(--white);
+  border-color: var(--primary-green);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -8px rgba(8, 122, 69, 0.35);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(8, 122, 69, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-orange);
+}
+
+/* Hide scrollbar while keeping horizontal scroll on compact filter bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

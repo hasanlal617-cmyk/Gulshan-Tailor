@@ -1,0 +1,20 @@
+import multer from 'multer';
+
+const storage = multer.memoryStorage();
+
+const fileFilter = (_req, file, cb) => {
+  if (file.mimetype && file.mimetype.startsWith('image/')) {
+    cb(null, true);
+  } else {
+    cb(new Error('Only image files (JPG, PNG, WEBP) are allowed.'), false);
+  }
+};
+
+export const uploadMiddleware = multer({
+  storage,
+  fileFilter,
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB per image
+    files: 20,
+  },
+});
