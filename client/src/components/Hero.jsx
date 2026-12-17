@@ -248,7 +248,7 @@ export const Hero = () => {
                       ? 'Gulshan Tailor Visiting Card Front'
                       : 'Gulshan Tailor Visiting Card Specialties Back'
                   }
-                  className="aspect-[16/9] w-full rounded-xl object-cover"
+                  className="aspect-[16/9] w-full rounded-xl bg-white object-contain"
                 />
 
                 <div className="mt-1.5 flex items-center justify-between px-1.5 pb-0.5">

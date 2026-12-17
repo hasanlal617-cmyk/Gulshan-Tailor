@@ -90,7 +90,7 @@ export const About = () => {
                 <img
                   src={`${IMAGE_BASE}visiting-card-back.jpg`}
                   alt="Gulshan Tailor Specialties List on Official Card"
-                  className="w-full rounded-xl border border-[#F1F1ED] object-cover shadow-sm"
+                  className="w-full rounded-xl border border-[#F1F1ED] bg-white object-contain shadow-sm"
                 />
               </div>
 
