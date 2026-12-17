@@ -18,7 +18,7 @@ import LightboxModal from './LightboxModal';
 gsap.registerPlugin(ScrollTrigger);
 
 // Resolve image URLs for GitHub Pages and local development
-const resolveGalleryImageUrl = (imageUrl) => {
+export const resolveGalleryImageUrl = (imageUrl) => {
   if (!imageUrl) return '';
 
   // Keep Cloudinary and other absolute URLs unchanged
@@ -131,19 +131,19 @@ export const GallerySection = () => {
     <section
       id="gallery"
       ref={sectionRef}
-      className="bg-white py-20 sm:py-24"
+      className="bg-white py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Heading */}
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col items-start justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-[#F8F7F2] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#087A45]">
               <Sparkles className="h-3.5 w-3.5 text-[#E87932]" />
               Our Craftsmanship Portfolio
             </span>
 
-            <h2 className="mt-4 text-3xl font-extrabold text-[#174B35] sm:text-4xl">
+            <h2 className="mt-4 text-2xl font-extrabold text-[#174B35] sm:text-4xl">
               Tailoring Gallery &amp; Recent Work
             </h2>
 
@@ -161,20 +161,20 @@ export const GallerySection = () => {
         </div>
 
         {/* Category Filters */}
-        <div className="relative mt-10 flex items-center gap-2">
+        <div className="relative mt-8 flex items-center gap-1.5 sm:mt-10 sm:gap-2">
 
           <button
             type="button"
             onClick={() => scrollFilters(-1)}
             aria-label="Scroll categories left"
-            className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#087A45]/20 bg-[#F8F7F2] text-[#174B35] shadow-sm transition-colors hover:border-[#E87932] hover:bg-[#E87932] hover:text-white sm:inline-flex"
+            className="inline-flex h-9 w-8 shrink-0 items-center justify-center rounded-xl border border-[#087A45]/20 bg-[#F8F7F2] text-[#174B35] shadow-sm transition-colors hover:border-[#E87932] hover:bg-[#E87932] hover:text-white sm:h-10 sm:w-10"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
 
           <div
             ref={filterScrollRef}
-            className="no-scrollbar flex flex-1 flex-nowrap items-center gap-2.5 overflow-x-auto py-1.5"
+            className="no-scrollbar flex flex-1 flex-nowrap items-center gap-2 overflow-x-auto px-0.5 py-1.5 sm:gap-2.5"
           >
             {GALLERY_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -184,7 +184,7 @@ export const GallerySection = () => {
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`relative shrink-0 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-bold tracking-wide transition-all duration-200 sm:text-sm ${
+                  className={`relative shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold tracking-wide transition-all duration-200 sm:px-4 sm:py-2.5 sm:text-sm ${
                     isActive
                       ? 'bg-[#087A45] text-white shadow-md ring-2 ring-[#E87932] ring-offset-2'
                       : 'border border-[#087A45]/25 bg-[#F8F7F2] text-[#174B35] hover:border-[#087A45] hover:bg-[#087A45] hover:text-white'
@@ -204,7 +204,7 @@ export const GallerySection = () => {
             type="button"
             onClick={() => scrollFilters(1)}
             aria-label="Scroll categories right"
-            className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#087A45]/20 bg-[#F8F7F2] text-[#174B35] shadow-sm transition-colors hover:border-[#E87932] hover:bg-[#E87932] hover:text-white sm:inline-flex"
+            className="inline-flex h-9 w-8 shrink-0 items-center justify-center rounded-xl border border-[#087A45]/20 bg-[#F8F7F2] text-[#174B35] shadow-sm transition-colors hover:border-[#E87932] hover:bg-[#E87932] hover:text-white sm:h-10 sm:w-10"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -235,7 +235,7 @@ export const GallerySection = () => {
         ) : (
           <div
             ref={gridRef}
-            className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
           >
             {items.map((item, index) => (
               <article

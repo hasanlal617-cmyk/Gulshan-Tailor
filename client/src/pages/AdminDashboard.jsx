@@ -26,7 +26,7 @@ import toast from 'react-hot-toast';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import BrandLogo from '../components/BrandLogo';
-import { GALLERY_CATEGORIES } from '../components/GallerySection';
+import { GALLERY_CATEGORIES, resolveGalleryImageUrl } from '../components/GallerySection';
 
 const UPLOAD_CATEGORIES = GALLERY_CATEGORIES.filter((c) => c !== 'All');
 
@@ -80,9 +80,12 @@ export const AdminDashboard = () => {
         api.get('/enquiries'),
         api.get('/health'),
       ]);
-      const sorted = [...(galRes.data.items || [])].sort(
-        (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-      );
+      const sorted = [...(galRes.data.items || [])]
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .map((item) => ({
+          ...item,
+          imageUrl: resolveGalleryImageUrl(item.imageUrl),
+        }));
       setGallery(sorted);
       setEnquiries(enqRes.data.enquiries || []);
       setHealth(healthRes.data);
@@ -360,7 +363,7 @@ export const AdminDashboard = () => {
       </aside>
 
       {/* Main Content Area (Light Cream Background) */}
-      <div className="flex flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
         {/* Top Bar */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#F1F1ED] bg-white/95 px-4 py-3.5 backdrop-blur-sm sm:px-8">
           <div className="flex items-center gap-3">
@@ -665,22 +668,22 @@ export const AdminDashboard = () => {
                         Manage Gallery ({filteredGallery.length})
                       </h2>
 
-                      <div className="flex flex-wrap items-center gap-3">
-                        <div className="relative">
+                      <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                        <div className="relative w-full sm:w-auto">
                           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#252525]/45" />
                           <input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search title..."
-                            className="rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] py-2 pl-9 pr-3 text-xs outline-none focus:border-[#087A45]"
+                            className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] py-2 pl-9 pr-3 text-xs outline-none focus:border-[#087A45] sm:w-48"
                           />
                         </div>
 
                         <select
                           value={filterCategory}
                           onChange={(e) => setFilterCategory(e.target.value)}
-                          className="rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-3 py-2 text-xs font-bold text-[#174B35] outline-none focus:border-[#087A45]"
+                          className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-3 py-2 text-xs font-bold text-[#174B35] outline-none focus:border-[#087A45] sm:w-auto"
                         >
                           {GALLERY_CATEGORIES.map((cat) => (
                             <option key={cat} value={cat}>

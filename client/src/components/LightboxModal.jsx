@@ -35,13 +35,13 @@ export const LightboxModal = ({ items, currentIndex, onClose, onNavigate }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#174B35]/90 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#174B35]/90 p-3 backdrop-blur-sm sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl md:flex-row"
+        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-y-auto rounded-2xl bg-white shadow-2xl sm:rounded-3xl md:flex-row md:overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -49,17 +49,17 @@ export const LightboxModal = ({ items, currentIndex, onClose, onNavigate }) => {
           type="button"
           onClick={onClose}
           aria-label="Close lightbox"
-          className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#174B35] shadow-md transition-colors hover:bg-[#E87932] hover:text-white"
+          className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#174B35] shadow-md transition-colors hover:bg-[#E87932] hover:text-white sm:right-4 sm:top-4 sm:h-10 sm:w-10"
         >
           <X className="h-5 w-5" />
         </button>
 
         {/* Image Stage */}
-        <div className="relative flex flex-1 items-center justify-center bg-[#F8F7F2] p-4 sm:p-6">
+        <div className="relative flex flex-1 items-center justify-center bg-[#F8F7F2] p-3 sm:p-6">
           <img
             src={item.imageUrl}
             alt={item.title}
-            className="max-h-[60vh] w-auto rounded-2xl object-contain shadow-sm md:max-h-[82vh]"
+            className="max-h-[46vh] w-auto rounded-xl object-contain shadow-sm sm:max-h-[60vh] sm:rounded-2xl md:max-h-[82vh]"
           />
 
           {items.length > 1 && (
@@ -70,24 +70,24 @@ export const LightboxModal = ({ items, currentIndex, onClose, onNavigate }) => {
                   onNavigate((currentIndex - 1 + items.length) % items.length)
                 }
                 aria-label="Previous image"
-                className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#087A45] shadow-lg transition-all hover:bg-[#E87932] hover:text-white"
+                className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#087A45] shadow-lg transition-all hover:bg-[#E87932] hover:text-white sm:left-3 sm:h-11 sm:w-11"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate((currentIndex + 1) % items.length)}
                 aria-label="Next image"
-                className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#087A45] shadow-lg transition-all hover:bg-[#E87932] hover:text-white"
+                className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#087A45] shadow-lg transition-all hover:bg-[#E87932] hover:text-white sm:right-3 sm:h-11 sm:w-11"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
               </button>
             </>
           )}
         </div>
 
         {/* Details Panel */}
-        <div className="flex w-full flex-col justify-between border-t border-[#F1F1ED] bg-white p-6 md:w-80 md:border-l md:border-t-0">
+        <div className="flex w-full flex-col justify-between border-t border-[#F1F1ED] bg-white p-5 sm:p-6 md:w-80 md:border-l md:border-t-0">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#087A45]/10 px-3 py-1 text-xs font-bold text-[#087A45]">
               <Tag className="h-3.5 w-3.5 text-[#E87932]" />

@@ -69,7 +69,7 @@ export const Navbar = () => {
       {/* Top thin brand stripe */}
       <div className="h-1 w-full bg-gradient-to-r from-[#087A45] via-[#174B35] to-[#E87932]" />
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-3.5 py-2.5 sm:px-6 sm:py-3 lg:px-8">
         <a href="#home" className="focus:outline-none">
           <BrandLogo variant="light" />
         </a>
@@ -124,6 +124,7 @@ export const Navbar = () => {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle Menu"
+          aria-expanded={mobileOpen}
           className="inline-flex items-center justify-center rounded-xl border border-[#087A45]/20 bg-[#F8F7F2] p-2.5 text-[#174B35] transition-colors hover:border-[#E87932] hover:text-[#E87932] lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

@@ -52,7 +52,7 @@ export const AdminLogin = () => {
         <div className="overflow-hidden rounded-3xl border border-[#F1F1ED] bg-white shadow-[0_20px_50px_rgba(23,75,53,0.10)]">
           <div className="h-1.5 w-full bg-gradient-to-r from-[#087A45] via-[#174B35] to-[#E87932]" />
 
-          <div className="p-8 sm:p-10">
+          <div className="p-6 sm:p-10">
             <div className="flex justify-center">
               <BrandLogo variant="light" showMultilingual />
             </div>
@@ -79,7 +79,7 @@ export const AdminLogin = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="admin@gulshantailor.in"
-                    className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] py-3 pl-10 pr-4 text-sm text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white"
+                    className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] py-3 pl-10 pr-4 text-base text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white sm:text-sm"
                   />
                 </div>
               </div>
@@ -96,7 +96,7 @@ export const AdminLogin = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter admin password"
-                    className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] py-3 pl-10 pr-4 text-sm text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white"
+                    className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] py-3 pl-10 pr-4 text-base text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white sm:text-sm"
                   />
                 </div>
               </div>

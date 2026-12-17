@@ -49,6 +49,7 @@ app.use('/api/enquiries', enquiryRoutes);
 // Serve built React client in production
 const clientDist = path.resolve(__dirname, '../client/dist');
 if (fs.existsSync(clientDist)) {
+  app.use('/Gulshan-Tailor', express.static(clientDist));
   app.use(express.static(clientDist));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {

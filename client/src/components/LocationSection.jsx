@@ -35,17 +35,17 @@ export const LocationSection = () => {
   }, []);
 
   return (
-    <section id="location" ref={sectionRef} className="bg-white py-20 sm:py-24">
+    <section id="location" ref={sectionRef} className="bg-white py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12">
           {/* Left Shop Details & Visiting Card */}
-          <div className="location-reveal lg:col-span-5">
+          <div className="location-reveal min-w-0 lg:col-span-5">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#F8F7F2] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#087A45]">
               <MapPin className="h-3.5 w-3.5 text-[#E87932]" />
               Showroom &amp; Workshop
             </span>
 
-            <h2 className="mt-4 text-3xl font-extrabold text-[#174B35] sm:text-4xl">
+            <h2 className="mt-4 text-2xl font-extrabold text-[#174B35] sm:text-4xl">
               Visit Gulshan Tailor
             </h2>
 
@@ -54,7 +54,7 @@ export const LocationSection = () => {
               <span className="h-1 w-6 rounded-full bg-[#087A45]" />
             </div>
 
-            <div className="mt-7 space-y-5 rounded-3xl border border-[#F1F1ED] bg-[#F8F7F2] p-6 shadow-sm">
+            <div className="mt-6 space-y-5 rounded-3xl border border-[#F1F1ED] bg-[#F8F7F2] p-5 shadow-sm sm:mt-7 sm:p-6">
               <div className="flex items-start gap-3.5">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E87932]/15 text-[#E87932]">
                   <MapPin className="h-5 w-5" />
@@ -96,7 +96,7 @@ export const LocationSection = () => {
                   <p className="text-xs font-bold uppercase tracking-wider text-[#087A45]">
                     Direct Phone
                   </p>
-                  <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-[#174B35]">
+                  <div className="mt-1 flex flex-col gap-1 text-sm font-bold text-[#174B35] sm:flex-row sm:flex-wrap sm:gap-x-4">
                     <a href="tel:9820108474" className="hover:text-[#E87932]">
                       Juned U. Lal: 9820108474
                     </a>
@@ -123,16 +123,16 @@ export const LocationSection = () => {
           </div>
 
           {/* Right Map Embed */}
-          <div className="location-reveal lg:col-span-7">
+          <div className="location-reveal min-w-0 lg:col-span-7">
             <div className="overflow-hidden rounded-3xl border-4 border-[#F8F7F2] bg-[#F8F7F2] shadow-[0_18px_45px_rgba(23,75,53,0.12)]">
               <iframe
                 title="Gulshan Tailor Location Map - Jogeshwari West, Mumbai"
                 src={MAPS_EMBED_URL}
-                className="h-[380px] w-full border-0 sm:h-[430px]"
+                className="h-[280px] w-full border-0 sm:h-[380px] lg:h-[430px]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#174B35] px-5 py-3 text-xs text-white">
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#174B35] px-4 py-3 text-xs text-white sm:gap-3 sm:px-5">
                 <span className="font-medium">
                   Landmark: Directly opposite Jogeshwari Railway Station (West)
                 </span>

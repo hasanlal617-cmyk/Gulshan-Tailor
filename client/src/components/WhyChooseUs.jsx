@@ -75,14 +75,14 @@ export const WhyChooseUs = () => {
   }, []);
 
   return (
-    <section id="why-us" ref={sectionRef} className="bg-[#F8F7F2] py-20 sm:py-24">
+    <section id="why-us" ref={sectionRef} className="bg-[#F8F7F2] py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#087A45] shadow-sm">
             <span className="h-2 w-2 rounded-full bg-[#E87932]" />
             The Gulshan Standard
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold text-[#174B35] sm:text-4xl">
+          <h2 className="mt-4 text-2xl font-extrabold text-[#174B35] sm:text-4xl">
             Why Customers Trust Gulshan Tailor
           </h2>
           <div className="mx-auto mt-3 flex justify-center gap-1.5">
@@ -91,13 +91,13 @@ export const WhyChooseUs = () => {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {REASONS.map((reason, idx) => {
             const Icon = reason.icon;
             return (
               <div
                 key={reason.title}
-                className="why-card group relative rounded-2xl border border-[#F1F1ED] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#087A45]/40 hover:shadow-md"
+                className="why-card group relative rounded-2xl border border-[#F1F1ED] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#087A45]/40 hover:shadow-md sm:p-6"
               >
                 <div className="flex items-start gap-4">
                   <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#087A45]/10 text-[#087A45] transition-colors duration-300 group-hover:bg-[#087A45] group-hover:text-white">

@@ -90,7 +90,7 @@ export const ContactSection = () => {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#174B35] py-20 text-white sm:py-24"
+      className="relative overflow-hidden bg-[#174B35] py-14 text-white sm:py-20 lg:py-24"
     >
       {/* Subtle decorative glow */}
       <div
@@ -103,16 +103,16 @@ export const ContactSection = () => {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-stretch">
+        <div className="grid gap-8 sm:gap-10 lg:grid-cols-12 lg:items-stretch">
           {/* Left Business Contact Details */}
-          <div className="contact-reveal flex flex-col justify-between rounded-3xl border border-white/15 bg-[#087A45]/35 p-8 backdrop-blur-sm lg:col-span-5">
+          <div className="contact-reveal flex min-w-0 flex-col justify-between rounded-3xl border border-white/15 bg-[#087A45]/35 p-5 backdrop-blur-sm sm:p-8 lg:col-span-5">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#F4A16B]">
                 <span className="h-2 w-2 rounded-full bg-[#E87932]" />
                 Get In Touch
               </span>
 
-              <h2 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">
+              <h2 className="mt-4 text-2xl font-extrabold text-white sm:text-4xl">
                 Book Your Stitching Consultation
               </h2>
               <div className="mt-3 h-1 w-16 rounded-full bg-[#E87932]" />
@@ -195,10 +195,10 @@ export const ContactSection = () => {
           </div>
 
           {/* Right White Customer Enquiry Form */}
-          <div className="contact-reveal rounded-3xl bg-white p-7 text-[#252525] shadow-2xl sm:p-10 lg:col-span-7">
+          <div className="contact-reveal min-w-0 rounded-3xl bg-white p-5 text-[#252525] shadow-2xl sm:p-10 lg:col-span-7">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-2xl font-extrabold text-[#174B35]">
+                <h3 className="text-xl font-extrabold text-[#174B35] sm:text-2xl">
                   Send an Enquiry
                 </h3>
                 <p className="mt-1 text-sm text-[#252525]/70">
@@ -241,7 +241,7 @@ export const ContactSection = () => {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="e.g. Imran Khan"
-                      className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-4 py-3 text-sm text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white"
+                      className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-4 py-3 text-base text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white sm:text-sm"
                     />
                   </div>
 
@@ -255,7 +255,7 @@ export const ContactSection = () => {
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="e.g. 98XXXXXXXX"
-                      className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-4 py-3 text-sm text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white"
+                      className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-4 py-3 text-base text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white sm:text-sm"
                     />
                   </div>
                 </div>
@@ -270,7 +270,7 @@ export const ContactSection = () => {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-4 py-3 text-sm text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white"
+                      className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-4 py-3 text-base text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white sm:text-sm"
                     />
                   </div>
 
@@ -281,7 +281,7 @@ export const ContactSection = () => {
                     <select
                       value={form.service}
                       onChange={(e) => setForm({ ...form, service: e.target.value })}
-                      className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-4 py-3 text-sm font-medium text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white"
+                      className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-4 py-3 text-base font-medium text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white sm:text-sm"
                     >
                       {SERVICE_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -302,7 +302,7 @@ export const ContactSection = () => {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Share fabric type, number of garments, preferred delivery date, or alteration details..."
-                    className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-4 py-3 text-sm text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white"
+                    className="w-full rounded-xl border border-[#F1F1ED] bg-[#F8F7F2] px-4 py-3 text-base text-[#252525] outline-none transition-colors focus:border-[#087A45] focus:bg-white sm:text-sm"
                   />
                 </div>
 

@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef } from 'react';
-import { Award, CheckCircle2, Ruler, Scissors } from 'lucide-react';
+import { Award, CheckCircle2, Scissors } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -40,36 +40,44 @@ export const About = () => {
   }, []);
 
   return (
-    <section id="about" ref={sectionRef} className="bg-white py-20 sm:py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+    <section id="about" ref={sectionRef} className="bg-white py-14 sm:py-20 lg:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
 
         {/* Left Image Collage */}
-        <div className="about-reveal relative lg:col-span-6">
-          <div className="grid grid-cols-12 gap-4">
+        <div className="about-reveal relative min-w-0 lg:col-span-6">
+          <div className="grid grid-cols-12 gap-3 sm:gap-4">
 
-            <div className="col-span-7 overflow-hidden rounded-3xl border border-[#F1F1ED] bg-[#F8F7F2] shadow-lg">
+            <div className="col-span-7 overflow-hidden rounded-2xl border border-[#F1F1ED] bg-[#F8F7F2] shadow-lg sm:rounded-3xl">
               <img
                 src={`${IMAGE_BASE}shopfront.jpg`}
-                alt="Inside Gulshan Tailor cutting counter and custom kurtas"
-                className="h-80 w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-96"
+                alt="Gulshan Tailor Jogeshwari West Shopfront"
+                className="h-72 w-full object-cover object-top transition-transform duration-500 hover:scale-105 sm:h-96"
               />
             </div>
 
-            <div className="col-span-5 flex flex-col gap-4">
+            <div className="col-span-5 grid h-72 grid-rows-2 gap-3 sm:h-96 sm:gap-4">
               <div className="overflow-hidden rounded-2xl border border-[#F1F1ED] bg-[#F8F7F2] shadow-md">
                 <img
                   src={`${IMAGE_BASE}shop-kurtas.jpg`}
                   alt="Custom stitched kurtas on display"
-                  className="h-44 w-full object-cover transition-transform duration-500 hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
 
-              <div className="flex flex-1 flex-col justify-center rounded-2xl bg-[#174B35] p-4 text-white shadow-md">
-                <Ruler className="h-6 w-6 text-[#F4A16B]" />
-                <p className="mt-2 text-xl font-extrabold text-white">7+ Ethnic</p>
-                <p className="text-xs font-medium text-white/85">
-                  Kurta, Pathani, Aligadh &amp; Chudidar Specialties
-                </p>
+              <div className="group relative overflow-hidden rounded-2xl border border-[#F1F1ED] bg-[#174B35] shadow-md">
+                <img
+                  src={`${IMAGE_BASE}cat-suiting-shirting.jpg`}
+                  alt="Tailoring suiting, shirting material, brass shears and measuring tape"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#174B35]/95 via-[#174B35]/70 to-transparent p-2.5 sm:p-3.5">
+                  <p className="text-xs font-extrabold text-white sm:text-sm">
+                    7+ Ethnic &amp; Formal
+                  </p>
+                  <p className="line-clamp-1 text-[10px] font-medium text-[#F4A16B] sm:text-xs">
+                    Kurta, Pathani, Aligadh &amp; Suiting
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -109,13 +117,13 @@ export const About = () => {
         </div>
 
         {/* Right Copy */}
-        <div className="about-reveal lg:col-span-6">
+        <div className="about-reveal min-w-0 lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#F8F7F2] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#087A45]">
             <Scissors className="h-3.5 w-3.5 text-[#E87932]" />
             About Gulshan Tailor
           </div>
 
-          <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#087A45] sm:text-4xl">
+          <h2 className="mt-4 text-2xl font-extrabold leading-tight text-[#087A45] sm:text-4xl">
             Your Local Tailoring &amp; Alteration Specialist
           </h2>
 
@@ -177,7 +185,7 @@ export const About = () => {
 
             <a
               href="#services"
-              className="btn-brand-primary ml-auto rounded-xl px-5 py-2.5 text-sm font-semibold"
+              className="btn-brand-primary inline-flex w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold sm:ml-auto sm:w-auto sm:py-2.5"
             >
               View All Specialties
             </a>

@@ -16,8 +16,8 @@ const FOOTER_LINKS = [
 export const Footer = () => {
   return (
     <footer className="bg-[#174B35] text-white border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-5">
             <BrandLogo variant="dark" showMultilingual />
@@ -97,7 +97,7 @@ export const Footer = () => {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/65 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center text-xs text-white/65 sm:mt-12 sm:flex-row sm:gap-4 sm:text-left">
           <p>
             &copy; {new Date().getFullYear()} Gulshan Tailor, Jogeshwari West, Mumbai. All
             rights reserved.

@@ -106,7 +106,7 @@ export const Services = () => {
   }, []);
 
   return (
-    <section id="services" ref={sectionRef} className="bg-[#F8F7F2] py-20 sm:py-24">
+    <section id="services" ref={sectionRef} className="bg-[#F8F7F2] py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="mx-auto max-w-2xl text-center">
@@ -114,7 +114,7 @@ export const Services = () => {
             <span className="h-2 w-2 rounded-full bg-[#E87932]" />
             Services &amp; Specialties
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold text-[#174B35] sm:text-4xl">
+          <h2 className="mt-4 text-2xl font-extrabold text-[#174B35] sm:text-4xl">
             Specialist Tailoring, Fabrics &amp; Accessories
           </h2>
           <div className="mx-auto mt-3 flex justify-center gap-1.5">
@@ -128,13 +128,13 @@ export const Services = () => {
         </div>
 
         {/* 6 Service Cards */}
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {SERVICES.map((service) => {
             const Icon = service.icon;
             return (
               <div
                 key={service.title}
-                className="service-card group relative overflow-hidden rounded-2xl border border-[#F1F1ED] bg-white p-7 shadow-[0_8px_28px_rgba(23,75,53,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#087A45] hover:shadow-[0_18px_38px_rgba(8,122,69,0.12)]"
+                className="service-card group relative overflow-hidden rounded-2xl border border-[#F1F1ED] bg-white p-5 shadow-[0_8px_28px_rgba(23,75,53,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#087A45] hover:shadow-[0_18px_38px_rgba(8,122,69,0.12)] sm:p-7"
               >
                 <div className="absolute right-0 top-0 h-1.5 w-16 rounded-bl-full bg-[#E87932] transition-all duration-300 group-hover:w-24" />
 
@@ -173,8 +173,8 @@ export const Services = () => {
         </div>
 
         {/* Complete "Specialist For" Card Summary (Matches Visiting Card Back) */}
-        <div className="mt-10 rounded-3xl border border-[#087A45]/20 bg-white p-6 shadow-sm sm:p-8">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
+        <div className="mt-8 rounded-3xl border border-[#087A45]/20 bg-white p-5 shadow-sm sm:mt-10 sm:p-8">
+          <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#E87932]" />
@@ -214,7 +214,7 @@ export const Services = () => {
               </div>
               <a
                 href="#contact"
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#E87932] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#087A45]"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E87932] px-4 py-3 text-xs font-bold text-white transition-colors hover:bg-[#087A45] sm:w-auto sm:py-2.5"
               >
                 Ask Availability or Book Fitting &rarr;
               </a>
