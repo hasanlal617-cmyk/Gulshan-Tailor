@@ -1,11 +1,41 @@
+
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Expand, Image as ImageIcon, Loader2, Sparkles } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  Image as ImageIcon,
+  Loader2,
+  Sparkles,
+} from 'lucide-react';
+
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 import api from '../api/axios';
 import LightboxModal from './LightboxModal';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Resolve image URLs for GitHub Pages and local development
+const resolveGalleryImageUrl = (imageUrl) => {
+  if (!imageUrl) return '';
+
+  // Keep Cloudinary and other absolute URLs unchanged
+  if (/^(https?:|data:|blob:)/i.test(imageUrl)) {
+    return imageUrl;
+  }
+
+  // Remove leading slashes
+  const cleanPath = imageUrl.replace(/^\/+/, '');
+
+  // Fix local public images for GitHub Pages
+  if (cleanPath.startsWith('images/')) {
+    return `${import.meta.env.BASE_URL}${cleanPath}`;
+  }
+
+  return imageUrl;
+};
 
 export const GALLERY_CATEGORIES = [
   'All',
@@ -26,40 +56,63 @@ export const GallerySection = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [loading, setLoading] = useState(true);
   const [lightboxIndex, setLightboxIndex] = useState(null);
+
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
   const filterScrollRef = useRef(null);
 
+  // Scroll category filters
   const scrollFilters = (direction) => {
     if (!filterScrollRef.current) return;
+
     filterScrollRef.current.scrollBy({
       left: direction * 280,
       behavior: 'smooth',
     });
   };
 
+  // Fetch gallery data from backend
   const fetchGallery = async (category) => {
     setLoading(true);
+
     try {
-      const params = category && category !== 'All' ? { category } : {};
+      const params =
+        category && category !== 'All'
+          ? { category }
+          : {};
+
       const { data } = await api.get('/gallery', { params });
-      const sorted = [...(data.items || [])].sort(
-        (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-      );
+
+      const sorted = [...(data.items || [])]
+        .sort(
+          (a, b) =>
+            new Date(b.createdAt) - new Date(a.createdAt)
+        )
+        .map((item) => ({
+          ...item,
+          imageUrl: resolveGalleryImageUrl(item.imageUrl),
+        }));
+
       setItems(sorted);
-    } catch {
+    } catch (error) {
+      console.error('Gallery loading error:', error);
       setItems([]);
     } finally {
       setLoading(false);
     }
   };
 
+  // Load gallery whenever category changes
   useEffect(() => {
     fetchGallery(activeCategory);
   }, [activeCategory]);
 
+  // GSAP gallery animation
   useEffect(() => {
-    if (loading || items.length === 0 || !gridRef.current) return;
+    if (loading || items.length === 0 || !gridRef.current) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       gsap.from('.gallery-card', {
         y: 20,
@@ -70,12 +123,18 @@ export const GallerySection = () => {
         clearProps: 'transform,opacity',
       });
     }, gridRef);
+
     return () => ctx.revert();
   }, [loading, items, activeCategory]);
 
   return (
-    <section id="gallery" ref={sectionRef} className="bg-white py-20 sm:py-24">
+    <section
+      id="gallery"
+      ref={sectionRef}
+      className="bg-white py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
         {/* Heading */}
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -83,9 +142,11 @@ export const GallerySection = () => {
               <Sparkles className="h-3.5 w-3.5 text-[#E87932]" />
               Our Craftsmanship Portfolio
             </span>
+
             <h2 className="mt-4 text-3xl font-extrabold text-[#174B35] sm:text-4xl">
               Tailoring Gallery &amp; Recent Work
             </h2>
+
             <div className="mt-3 flex items-center gap-2">
               <span className="h-1 w-20 rounded-full bg-[#E87932]" />
               <span className="h-1 w-8 rounded-full bg-[#087A45]" />
@@ -93,13 +154,15 @@ export const GallerySection = () => {
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#252525]/75">
-            Browse our latest stitching highlights, custom shirts, trousers, formal
-            suits, traditional wear, and precision alteration work—newest showcases first.
+            Browse our latest stitching highlights, custom shirts,
+            trousers, formal suits, traditional wear, and precision
+            alteration work—newest showcases first.
           </p>
         </div>
 
-        {/* Category Filters: Original crisp pill font size in a single scrollable line */}
+        {/* Category Filters */}
         <div className="relative mt-10 flex items-center gap-2">
+
           <button
             type="button"
             onClick={() => scrollFilters(-1)}
@@ -115,6 +178,7 @@ export const GallerySection = () => {
           >
             {GALLERY_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
+
               return (
                 <button
                   key={category}
@@ -127,6 +191,7 @@ export const GallerySection = () => {
                   }`}
                 >
                   {category}
+
                   {isActive && (
                     <span className="ml-2 inline-block h-2 w-2 rounded-full bg-[#E87932]" />
                   )}
@@ -149,16 +214,22 @@ export const GallerySection = () => {
         {loading ? (
           <div className="mt-14 flex flex-col items-center justify-center py-16 text-[#174B35]">
             <Loader2 className="h-8 w-8 animate-spin text-[#E87932]" />
-            <p className="mt-3 text-sm font-semibold">Loading tailoring portfolio...</p>
+
+            <p className="mt-3 text-sm font-semibold">
+              Loading tailoring portfolio...
+            </p>
           </div>
         ) : items.length === 0 ? (
           <div className="mt-12 rounded-3xl border border-dashed border-[#087A45]/30 bg-[#F8F7F2] p-12 text-center">
             <ImageIcon className="mx-auto h-10 w-10 text-[#E87932]" />
+
             <h3 className="mt-3 text-lg font-bold text-[#174B35]">
               No showcases in &ldquo;{activeCategory}&rdquo; yet
             </h3>
+
             <p className="mt-1 text-sm text-[#252525]/70">
-              Select another category or upload new designs from the Admin Dashboard.
+              Select another category or upload new designs from the
+              Admin Dashboard.
             </p>
           </div>
         ) : (
@@ -168,16 +239,23 @@ export const GallerySection = () => {
           >
             {items.map((item, index) => (
               <article
-                key={item._id}
+                key={item._id || item.id || index}
                 onClick={() => setLightboxIndex(index)}
                 className="gallery-card group cursor-pointer overflow-hidden rounded-2xl border border-[#F1F1ED] bg-[#F8F7F2] shadow-[0_8px_24px_rgba(23,75,53,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#087A45] hover:shadow-[0_20px_40px_rgba(8,122,69,0.14)]"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-white">
+
                   <img
                     src={item.imageUrl}
-                    alt={item.title}
+                    alt={item.title || 'Gulshan Tailor showcase'}
                     loading="lazy"
                     className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    onError={(event) => {
+                      console.error(
+                        'Gallery image failed to load:',
+                        item.imageUrl
+                      );
+                    }}
                   />
 
                   {/* Category Pill */}
@@ -185,6 +263,7 @@ export const GallerySection = () => {
                     {item.category}
                   </span>
 
+                  {/* Featured Badge */}
                   {item.featured && (
                     <span className="absolute right-3.5 top-3.5 rounded-full bg-[#E87932] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow">
                       Featured
@@ -200,10 +279,12 @@ export const GallerySection = () => {
                   </div>
                 </div>
 
+                {/* Card Details */}
                 <div className="bg-white p-5">
                   <h3 className="line-clamp-1 text-base font-bold text-[#174B35] transition-colors group-hover:text-[#E87932]">
                     {item.title}
                   </h3>
+
                   <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#252525]/75 sm:text-sm">
                     {item.description ||
                       'Bespoke tailoring crafted at Gulshan Tailor, Jogeshwari West.'}
@@ -215,7 +296,7 @@ export const GallerySection = () => {
         )}
       </div>
 
-      {/* Lightbox with Next / Previous Navigation */}
+      {/* Lightbox */}
       <LightboxModal
         items={items}
         currentIndex={lightboxIndex}
