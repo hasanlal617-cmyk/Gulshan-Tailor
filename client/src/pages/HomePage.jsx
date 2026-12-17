@@ -8,6 +8,7 @@ import WhyChooseUs from '../components/WhyChooseUs';
 import LocationSection from '../components/LocationSection';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
+import WhatsAppFloat from '../components/WhatsAppFloat';
 
 export const HomePage = () => {
   return (
@@ -23,6 +24,7 @@ export const HomePage = () => {
         <ContactSection />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 };
